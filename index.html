@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Orientación Emocional Docente — Roots of Serenity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+    :root{
+      --navy:       #0d1b3e;
+      --navy-mid:   #12234f;
+      --navy-light: #1a2d60;
+      --pink:       #e8206a;
+      --pink-glow:  #ff4d8d;
+      --pink-soft:  #ff80b0;
+      --teal:       #4ecdc4;
+      --gold:       #f5c842;
+      --purple:     #9b59b6;
+      --cream:      #f0eaf8;
+      --muted:      #7a8cb0;
+      --border:     rgba(232,32,106,.22);
+      --radius-md:  8px;
+      --radius-lg:  14px;
+    }
+
+    html{scroll-behavior:smooth}
+
+    body{
+      background:#08101f;
+      font-family:'Inter',sans-serif;
+      color:var(--muted);
+      min-height:100vh;
+    }
+
+    /* cursor */
+    #cur{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+
+    .page{max-width:800px;margin:0 auto;padding:2rem 1.2rem 5rem}
+
+    /* ── utils ── */
+    .lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;margin-bottom:.35rem;color:var(--teal)}
+    .ttl{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--cream);margin-bottom:1rem}
+    .div{height:.5px;background:rgba(78,205,196,.12);margin:2rem 0}
+    .section{margin-bottom:2rem}
+
+    /* ── HERO ── */
+    .hero{
+      background:radial-gradient(ellipse at 50% 0%,#1a2d60 0%,#0d1b3e 60%,#08101f 100%);
+      border:0.5px solid var(--border);
+      border-radius:var(--radius-lg);
+      padding:3.5rem 2rem 4rem;
+      position:relative;overflow:hidden;
+      text-align:center;margin-bottom:2rem;
+    }
+
+    /* floating stars */
+    .star{position:absolute;border-radius:50%;animation:twinkle 3s ease-in-out infinite}
+    @keyframes twinkle{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:1;transform:scale(1.4)}}
+
+    /* logo icon in hero */
+    .hero-logo{
+      width:90px;height:90px;margin:0 auto 1.4rem;
+      position:relative;display:flex;align-items:center;justify-content:center;
+    }
+    .heart-bg{
+      width:90px;height:90px;
+      background:radial-gradient(circle at 40% 35%,#ff80b0,#e8206a 60%,#8b0040);
+      clip-path:path('M45 80 C45 80 5 55 5 28 C5 13 17 4 30 4 C37 4 43 8 45 12 C47 8 53 4 60 4 C73 4 85 13 85 28 C85 55 45 80 45 80Z');
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 0 30px rgba(232,32,106,.6),0 0 60px rgba(232,32,106,.25);
+      animation:heartPulse 2.5s ease-in-out infinite;
+    }
+    @keyframes heartPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+    .figure{color:#fff;font-size:28px;margin-top:8px}
+
+    .hero-badge{
+      display:inline-block;
+      background:rgba(78,205,196,.12);
+      color:var(--teal);
+      font-size:12px;padding:4px 16px;
+      border-radius:20px;
+      border:.5px solid rgba(78,205,196,.3);
+      letter-spacing:.05em;margin-bottom:1.1rem;
+    }
+    .hero-title{
+      font-family:'Playfair Display',serif;
+      font-size:clamp(26px,5.5vw,42px);
+      font-weight:700;color:var(--cream);
+      line-height:1.15;margin-bottom:.3rem;
+    }
+    .hero-title span{
+      background:linear-gradient(90deg,var(--pink-glow),var(--pink-soft));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .hero-sub2{
+      font-size:12px;letter-spacing:.14em;
+      color:var(--teal);text-transform:uppercase;
+      margin-bottom:1.5rem;
+    }
+    .hero-desc{font-size:14px;color:var(--muted);max-width:440px;margin:0 auto 2rem;line-height:1.75}
+    .hero-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+    .btn-primary{
+      background:linear-gradient(135deg,var(--pink),#b0005e);
+      color:#fff;border:none;padding:12px 26px;
+      border-radius:30px;font-size:14px;font-weight:500;
+      cursor:pointer;font-family:'Inter',sans-serif;
+      box-shadow:0 0 18px rgba(232,32,106,.4);
+      transition:transform .2s,box-shadow .2s;
+    }
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(232,32,106,.6)}
+    .btn-secondary{
+      background:rgba(78,205,196,.1);
+      color:var(--teal);border:.5px solid rgba(78,205,196,.4);
+      padding:12px 26px;border-radius:30px;font-size:14px;
+      cursor:pointer;font-family:'Inter',sans-serif;
+      transition:background .2s;
+    }
+    .btn-secondary:hover{background:rgba(78,205,196,.2)}
+
+    /* ── cards ── */
+    .cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+    .card{
+      background:rgba(255,255,255,.04);
+      border:.5px solid rgba(232,32,106,.18);
+      border-radius:var(--radius-lg);padding:1.2rem;
+      transition:border-color .2s,transform .2s;
+    }
+    .card:hover{border-color:var(--pink);transform:translateY(-2px)}
+    .card-icon{font-size:22px;margin-bottom:.7rem}
+    .card-t{font-size:14px;font-weight:500;color:var(--cream);margin-bottom:4px}
+    .card-d{font-size:12px;color:var(--muted);line-height:1.55}
+
+    /* ── bars ── */
+    .bars-box{
+      background:rgba(255,255,255,.03);
+      border:.5px solid rgba(78,205,196,.15);
+      border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:2rem;
+    }
+    .srow{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+    .srow:last-of-type{margin-bottom:0}
+    .slbl{font-size:12px;color:var(--muted);min-width:165px}
+    .btrack{flex:1;height:5px;background:rgba(255,255,255,.07);border-radius:4px;overflow:hidden}
+    .bfill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--pink),var(--pink-soft));width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1)}
+    .spct{font-size:12px;font-weight:500;color:var(--pink-soft);min-width:34px;text-align:right}
+    .bnote{font-size:11px;color:#4a5e80;margin-top:10px}
+
+    /* ── obj general ── */
+    .obj-box{
+      background:rgba(13,27,62,.8);
+      border:.5px solid rgba(78,205,196,.22);
+      border-radius:var(--radius-lg);padding:1.6rem;margin-bottom:1.5rem;
+    }
+    .obj-q{
+      font-size:14px;color:var(--cream);line-height:1.75;
+      border-left:3px solid var(--pink);padding-left:1rem;margin-bottom:1.2rem;
+    }
+    .pills{display:flex;flex-wrap:wrap;gap:8px}
+    .pill{
+      font-size:11px;padding:4px 12px;border-radius:20px;
+      border:.5px solid rgba(232,32,106,.3);
+      color:var(--pink-soft);background:rgba(232,32,106,.1);
+    }
+
+    /* ── objs específicos ── */
+    .objs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:2rem}
+    .ocard{
+      background:rgba(255,255,255,.03);border:.5px solid rgba(78,205,196,.13);
+      border-radius:var(--radius-lg);padding:1rem;transition:border-color .2s;
+    }
+    .ocard:hover{border-color:var(--teal)}
+    .onum{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;color:rgba(78,205,196,.25);line-height:1;margin-bottom:5px}
+    .ot{font-size:13px;font-weight:500;color:var(--cream);margin-bottom:3px}
+    .od{font-size:12px;color:var(--muted);line-height:1.5}
+
+    /* ── app hero ── */
+    .app-hero{
+      background:rgba(18,35,79,.7);border:.5px solid rgba(232,32,106,.2);
+      border-radius:var(--radius-lg);padding:1.5rem;
+      display:flex;align-items:flex-start;gap:1.1rem;margin-bottom:1.2rem;
+    }
+    .app-ico{
+      width:52px;height:52px;min-width:52px;
+      background:rgba(232,32,106,.15);
+      border:.5px solid rgba(232,32,106,.3);
+      border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;
+    }
+    .aname{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:var(--cream);margin-bottom:4px}
+    .atag{font-size:13px;color:var(--muted);line-height:1.6}
+
+    .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:1.5rem}
+    .fc{
+      background:rgba(255,255,255,.03);border:.5px solid rgba(78,205,196,.12);
+      border-radius:var(--radius-lg);padding:1rem;transition:border-color .2s,transform .2s;
+    }
+    .fc:hover{border-color:var(--teal);transform:translateY(-2px)}
+    .fi{font-size:20px;margin-bottom:7px}
+    .ft{font-size:13px;font-weight:500;color:var(--cream);margin-bottom:3px}
+    .fd{font-size:12px;color:var(--muted);line-height:1.5}
+
+    /* ── audience ── */
+    .aud-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.5rem}
+    .ach{
+      display:flex;align-items:center;gap:7px;
+      background:rgba(255,255,255,.04);
+      border:.5px solid rgba(78,205,196,.15);
+      border-radius:30px;padding:7px 14px;
+      font-size:12px;color:var(--muted);
+    }
+
+    /* ── fases ── */
+    .fases{display:flex;flex-direction:column;gap:8px}
+    .fase{
+      display:flex;align-items:flex-start;gap:12px;
+      background:rgba(255,255,255,.025);
+      border:.5px solid rgba(78,205,196,.1);
+      border-radius:var(--radius-md);padding:10px 14px;
+    }
+    .fn{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--pink);min-width:20px}
+    .ft2{font-size:13px;color:var(--muted);line-height:1.55}
+    .ft2 strong{color:var(--cream);font-weight:500}
+
+    /* ── actividades ── */
+    .act-list{display:flex;flex-direction:column;gap:8px;margin-bottom:1.5rem}
+    .act-item{
+      display:flex;align-items:center;gap:12px;
+      background:rgba(255,255,255,.03);
+      border:.5px solid rgba(232,32,106,.12);
+      border-radius:var(--radius-md);padding:11px 14px;
+    }
+    .act-num{
+      width:26px;height:26px;min-width:26px;
+      border-radius:50%;
+      background:rgba(232,32,106,.15);
+      border:.5px solid rgba(232,32,106,.3);
+      display:flex;align-items:center;justify-content:center;
+      font-size:12px;font-weight:500;color:var(--pink-soft);
+    }
+    .act-t{font-size:13px;color:var(--cream)}
+
+    /* ── encuesta ── */
+    .survey-box{
+      background:rgba(13,27,62,.8);
+      border:.5px solid rgba(78,205,196,.25);
+      border-radius:var(--radius-lg);padding:1.4rem;
+      display:flex;align-items:center;gap:1rem;
+      margin-bottom:2rem;flex-wrap:wrap;
+    }
+    .survey-icon{font-size:28px}
+    .survey-t{font-size:14px;color:var(--cream);font-weight:500;margin-bottom:4px}
+    .survey-d{font-size:12px;color:var(--muted)}
+    .survey-btn{
+      margin-left:auto;
+      background:linear-gradient(135deg,var(--teal),#2eb8b0);
+      color:#08101f;border:none;
+      padding:10px 20px;border-radius:30px;
+      font-size:13px;font-weight:500;
+      cursor:pointer;font-family:'Inter',sans-serif;
+      white-space:nowrap;transition:transform .2s;
+      text-decoration:none;display:inline-block;
+    }
+    .survey-btn:hover{transform:translateY(-1px)}
+
+    /* ── counters ── */
+    .cnt-box{
+      background:radial-gradient(ellipse at 50% 0%,#1a2d60,#0d1b3e);
+      border:.5px solid var(--border);
+      border-radius:var(--radius-lg);padding:2rem 1.5rem;margin-bottom:2rem;
+    }
+    .cnt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+    .ccard{
+      background:rgba(255,255,255,.06);
+      border:.5px solid rgba(232,32,106,.2);
+      border-radius:var(--radius-lg);padding:1.2rem 1rem;text-align:center;
+    }
+    .cnum{font-family:'Playfair Display',serif;font-size:34px;font-weight:600;color:var(--pink-soft);line-height:1;margin-bottom:6px}
+    .cdesc{font-size:12px;color:var(--muted);line-height:1.45}
+    .csrc{font-size:10px;color:#4a5e80;margin-top:4px}
+
+    /* ── quiz ── */
+    .quiz-box{
+      background:rgba(255,255,255,.03);
+      border:.5px solid rgba(232,32,106,.18);
+      border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:2rem;
+    }
+    .pdot{width:8px;height:8px;border-radius:50%;background:var(--pink);display:inline-block;margin-right:6px;animation:pulse 2s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+    .qtag{font-size:12px;color:var(--muted);font-weight:500;display:flex;align-items:center;margin-bottom:.4rem}
+    .qprog{display:flex;gap:6px;margin-bottom:1.5rem}
+    .qdot{height:4px;flex:1;border-radius:2px;background:rgba(255,255,255,.08);transition:background .3s}
+    .qdot.active{background:var(--pink)}
+    .qdot.done{background:var(--pink-soft)}
+    .qctr{font-size:12px;color:#4a5e80;margin-bottom:.7rem}
+    .qq{font-size:15px;font-weight:500;color:var(--cream);margin-bottom:1.1rem;line-height:1.55}
+    .qopts{display:flex;flex-direction:column;gap:8px}
+    .qopt{
+      padding:10px 14px;
+      border:.5px solid rgba(232,32,106,.18);
+      border-radius:var(--radius-md);
+      background:rgba(255,255,255,.03);
+      font-size:13px;color:var(--muted);
+      cursor:pointer;text-align:left;
+      font-family:'Inter',sans-serif;
+      transition:border-color .15s,background .15s,color .15s;
+    }
+    .qopt:hover{border-color:var(--pink);background:rgba(232,32,106,.1);color:var(--cream)}
+    .qopt.sel{border-color:var(--pink);background:rgba(232,32,106,.15);color:var(--cream)}
+    .qres{display:none}
+    .remoji{font-size:44px;text-align:center;margin-bottom:.8rem}
+    .rlvl{font-family:'Playfair Display',serif;font-size:21px;font-weight:600;color:var(--cream);text-align:center;margin-bottom:.5rem}
+    .rdesc{font-size:13px;color:var(--muted);text-align:center;line-height:1.65;margin-bottom:1.2rem}
+    .rth{font-size:12px;font-weight:500;color:var(--pink-soft);margin-bottom:.6rem}
+    .rtips{list-style:none}
+    .rtips li{font-size:13px;padding:9px 13px;background:rgba(232,32,106,.08);border-radius:var(--radius-md);color:var(--cream);margin-bottom:6px}
+    .rtips li::before{content:"💗 "}
+    .qdiv{height:.5px;background:rgba(232,32,106,.15);margin:1.3rem 0}
+    .rbtn{
+      margin-top:1rem;width:100%;padding:11px;border-radius:30px;
+      border:.5px solid var(--pink);background:transparent;
+      color:var(--pink-soft);font-size:13px;font-family:'Inter',sans-serif;
+      cursor:pointer;transition:background .2s;
+    }
+    .rbtn:hover{background:rgba(232,32,106,.1)}
+
+    /* ── propuesta ── */
+    .prop-card{border-left:3px solid;border-radius:0 var(--radius-lg) var(--radius-lg) 0 !important}
+
+    /* ── footer ── */
+    .footer{
+      background:radial-gradient(ellipse at 50% 0%,#1a2d60,#0d1b3e);
+      border:.5px solid var(--border);
+      border-radius:var(--radius-lg);padding:2rem 1.5rem;text-align:center;
+    }
+    .ft-logo{font-size:32px;margin-bottom:.5rem}
+    .ft-title{font-family:'Playfair Display',serif;font-size:20px;color:var(--cream);margin-bottom:.3rem}
+    .ft-sub{font-size:12px;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;margin-bottom:1rem}
+    .ft-p{font-size:13px;color:var(--muted);margin-bottom:4px;line-height:1.6}
+    .ft-names{font-size:12px;color:#4a5e80;margin-top:10px}
+
+    @media(max-width:520px){
+      .slbl{min-width:100px;font-size:11px}
+      .hero{padding:2.5rem 1.2rem 3rem}
+      .app-hero{flex-direction:column}
+      .survey-btn{margin-left:0;margin-top:.8rem}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .star,.pdot,.heartPulse,.twinkle{animation:none}
+      .bfill{transition:none}
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="cur"></canvas>
+
+<div class="page">
+
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+    <!-- stars -->
+    <div class="star" style="width:6px;height:6px;background:#f5c842;top:18%;left:22%;animation-delay:0s"></div>
+    <div class="star" style="width:4px;height:4px;background:#ff4d8d;top:14%;left:62%;animation-delay:.7s"></div>
+    <div class="star" style="width:5px;height:5px;background:#4ecdc4;top:30%;left:80%;animation-delay:1.2s"></div>
+    <div class="star" style="width:4px;height:4px;background:#9b59b6;top:65%;left:15%;animation-delay:.4s"></div>
+    <div class="star" style="width:5px;height:5px;background:#f5c842;top:70%;left:78%;animation-delay:1.8s"></div>
+    <div class="star" style="width:3px;height:3px;background:#ff80b0;top:50%;left:8%;animation-delay:.9s"></div>
+    <div class="star" style="width:6px;height:6px;background:#4ecdc4;top:20%;left:90%;animation-delay:2.1s"></div>
+    <div class="star" style="width:4px;height:4px;background:#f5c842;top:80%;left:50%;animation-delay:1.5s"></div>
+
+    <div style="position:relative;z-index:1;">
+      <!-- heart logo -->
+      <div class="hero-logo">
+        <div class="heart-bg">
+          <span class="figure">🧑</span>
+        </div>
+      </div>
+
+      <div class="hero-badge">💗 Green School 2026 · Liceo Francés Jean Du Plessis</div>
+      <h1 class="hero-title"><span>Orientación</span> Emocional</h1>
+      <p class="hero-sub2">Docente · Bienestar · Conexión</p>
+      <p class="hero-desc">Un asistente emocional para docentes. Porque el bienestar de quienes enseñan es la raíz de una educación sana.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="document.getElementById('quiz-sec').scrollIntoView({behavior:'smooth'})">
+          💗 Hacer el test de bienestar
+        </button>
+        <a class="btn-secondary" href="https://forms.gle/eG8zxcKC4Ew4nU1Z6" target="_blank" rel="noopener">
+          📋 Responder la encuesta
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PROBLEMA ══ -->
+  <section class="section">
+    <div class="lbl">El problema</div>
+    <h2 class="ttl">¿Por qué la salud mental docente importa?</h2>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">🧠</div>
+        <div class="card-t">Sobrecarga laboral</div>
+        <div class="card-d">Múltiples tareas académicas, administrativas y en más de una institución generan estrés crónico en los docentes.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">😔</div>
+        <div class="card-t">Síndrome de burnout</div>
+        <div class="card-d">Agotamiento emocional, despersonalización y pérdida de motivación profesional. (Maslach & Jackson, 1981)</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">👥</div>
+        <div class="card-t">Impacto en estudiantes</div>
+        <div class="card-d">El deterioro emocional del docente afecta directamente el ambiente y la calidad del aprendizaje.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ BARRAS ══ -->
+  <div class="bars-box" id="bars-sec">
+    <div class="lbl" style="margin-bottom:.8rem">Dimensiones del burnout (Maslach, 2001)</div>
+    <div class="srow"><span class="slbl">Agotamiento emocional</span><div class="btrack"><div class="bfill" data-w="78"></div></div><span class="spct">78%</span></div>
+    <div class="srow"><span class="slbl">Despersonalización</span><div class="btrack"><div class="bfill" data-w="54"></div></div><span class="spct">54%</span></div>
+    <div class="srow"><span class="slbl">Baja realización personal</span><div class="btrack"><div class="bfill" data-w="63"></div></div><span class="spct">63%</span></div>
+    <div class="srow"><span class="slbl">Ansiedad laboral</span><div class="btrack"><div class="bfill" data-w="69"></div></div><span class="spct">69%</span></div>
+    <p class="bnote">* Porcentajes representativos basados en el marco teórico del proyecto.</p>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- ══ OBJETIVO GENERAL ══ -->
+  <section class="section">
+    <div class="lbl">Objetivo general</div>
+    <h2 class="ttl">¿Qué queremos lograr?</h2>
+    <div class="obj-box">
+      <p class="obj-q">Diseñar un asistente emocional docente mediante el desarrollo de una aplicación móvil, utilizando herramientas tecnológicas de monitoreo y orientación, para identificar factores de estrés y agotamiento y mejorar el bienestar emocional de los docentes.</p>
+      <div class="pills">
+        <span class="pill">📱 App móvil</span>
+        <span class="pill">🤖 Inteligencia artificial</span>
+        <span class="pill">🧘 Bienestar emocional</span>
+        <span class="pill">📊 Monitoreo de estrés</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ OBJETIVOS ESPECÍFICOS ══ -->
+  <section class="section">
+    <div class="lbl">Objetivos específicos</div>
+    <h2 class="ttl">Cuatro pasos hacia el cambio</h2>
+    <div class="objs-grid">
+      <div class="ocard"><div class="onum">01</div><div class="ot">Identificar factores</div><div class="od">Revisar fuentes teóricas y analizar el contexto educativo para reconocer causas y efectos del estrés docente.</div></div>
+      <div class="ocard"><div class="onum">02</div><div class="ot">Analizar condiciones</div><div class="od">Evaluar las condiciones laborales que generan estrés y medir su impacto en el desempeño profesional.</div></div>
+      <div class="ocard"><div class="onum">03</div><div class="ot">Desarrollar el sitio web</div><div class="od">Integrar contenidos informativos y herramientas digitales para brindar orientación práctica al docente.</div></div>
+      <div class="ocard"><div class="onum">04</div><div class="ot">Evaluar efectividad</div><div class="od">Realizar pruebas con docentes reales y recolectar información para verificar el impacto del asistente.</div></div>
+    </div>
+  </section>
+
+  <div class="div"></div>
+
+  <!-- ══ LA APP / SITIO WEB ══ -->
+  <section class="section">
+    <div class="lbl">La solución</div>
+    <h2 class="ttl">El sitio web de apoyo emocional</h2>
+    <div class="app-hero">
+      <div class="app-ico">💗</div>
+      <div>
+        <div class="aname">Orientación Emocional Docente</div>
+        <div class="atag">Una plataforma práctica y accesible que acompaña al docente en su día a día, ayudándole a reconocer señales de agotamiento y aprender a cuidar su salud mental con apoyo de inteligencia artificial.</div>
+      </div>
+    </div>
+    <div class="feats">
+      <div class="fc"><div class="fi">📋</div><div class="ft">Contenido informativo</div><div class="fd">Información clara sobre manejo del estrés, cansancio y equilibrio emocional adaptada al contexto educativo.</div></div>
+      <div class="fc"><div class="fi">🤖</div><div class="ft">Asistente con IA</div><div class="fd">Responde preguntas que no están en el contenido base, haciendo el recurso más completo y accesible 24/7.</div></div>
+      <div class="fc"><div class="fi">📊</div><div class="ft">Test de bienestar</div><div class="fd">Monitoreo del nivel de estrés con recomendaciones personalizadas según el resultado de cada docente.</div></div>
+      <div class="fc"><div class="fi">💡</div><div class="ft">Recomendaciones diarias</div><div class="fd">Estrategias prácticas basadas en inteligencia emocional (Goleman, 1995) para aplicar en el día a día.</div></div>
+    </div>
+  </section>
+
+  <!-- ══ ACTIVIDADES ══ -->
+  <section class="section">
+    <div class="lbl">Actividades del proyecto</div>
+    <h2 class="ttl">¿Qué estamos haciendo?</h2>
+    <div class="act-list">
+      <div class="act-item"><div class="act-num">1</div><div class="act-t">Documentar información relacionada al tema de salud mental docente</div></div>
+      <div class="act-item"><div class="act-num">2</div><div class="act-t">Crear el prototipo del producto digital</div></div>
+      <div class="act-item"><div class="act-num">3</div><div class="act-t">Desarrollar la promoción y el stand dedicado al proyecto para la feria</div></div>
+    </div>
+  </section>
+
+  <!-- ══ ENCUESTA ══ -->
+  <div class="survey-box">
+    <div class="survey-icon">📋</div>
+    <div>
+      <div class="survey-t">¡Ayúdanos con tu opinión!</div>
+      <div class="survey-d">Responde nuestra encuesta sobre bienestar docente y sé parte del cambio.</div>
+    </div>
+    <a class="survey-btn" href="https://forms.gle/eG8zxcKC4Ew4nU1Z6" target="_blank" rel="noopener">Responder encuesta →</a>
+  </div>
+
+  <!-- ══ BENEFICIARIOS ══ -->
+  <section class="section">
+    <div class="lbl">Beneficiarios</div>
+    <h2 class="ttl">¿A quién va dirigido?</h2>
+    <div class="aud-row">
+      <div class="ach">👩‍🏫 Docentes de todas las áreas</div>
+      <div class="ach">🏫 Instituciones educativas</div>
+      <div class="ach">🆕 Docentes nuevos en adaptación</div>
+      <div class="ach">📚 Docentes con doble jornada</div>
+      <div class="ach">🧑‍💼 Orientadores escolares</div>
+    </div>
+  </section>
+
+  <!-- ══ FASES ══ -->
+  <section class="section">
+    <div class="lbl">Metodología</div>
+    <h2 class="ttl">Fases del proyecto</h2>
+    <div class="fases">
+      <div class="fase"><div class="fn">1</div><div class="ft2"><strong>Diagnóstico y observación</strong> — Identificación del problema en el entorno educativo real del Liceo Francés Jean Du Plessis.</div></div>
+      <div class="fase"><div class="fn">2</div><div class="ft2"><strong>Investigación</strong> — Recolección de información teórica y análisis del contexto (OMS, Maslach, Goleman).</div></div>
+      <div class="fase"><div class="fn">3</div><div class="ft2"><strong>Elaboración del producto</strong> — Desarrollo del sitio web con integración de IA y contenido especializado.</div></div>
+      <div class="fase"><div class="fn">4</div><div class="ft2"><strong>Análisis de resultados</strong> — Pruebas con docentes reales y medición del impacto emocional.</div></div>
+      <div class="fase"><div class="fn">5</div><div class="ft2"><strong>Socialización</strong> — Presentación en la feria Green School y evaluación participativa del proyecto.</div></div>
+    </div>
+  </section>
+
+  <div class="div"></div>
+
+  <!-- ══ QUIZ ══ -->
+  <div class="quiz-box" id="quiz-sec">
+    <div class="qtag"><span class="pdot"></span>TEST INTERACTIVO</div>
+    <h2 class="ttl" style="margin-bottom:.3rem">¿Cuál es tu nivel de estrés docente?</h2>
+    <p style="font-size:13px;color:#4a5e80;margin-bottom:1.2rem">6 preguntas · 2 minutos · resultado inmediato</p>
+    <div class="qprog" id="qprog"></div>
+    <div id="qbody">
+      <div class="qctr" id="qctr"></div>
+      <div class="qq"   id="qq"></div>
+      <div class="qopts" id="qopts"></div>
+    </div>
+    <div class="qres" id="qres">
+      <div class="remoji" id="remoji"></div>
+      <div class="rlvl"   id="rlvl"></div>
+      <div class="rdesc"  id="rdesc"></div>
+      <div class="qdiv"></div>
+      <p class="rth">Recomendaciones para ti:</p>
+      <ul class="rtips" id="rtips"></ul>
+      <button class="rbtn" onclick="restart()">↺ Volver a hacer el test</button>
+    </div>
+  </div>
+
+  <!-- ══ CONTADORES ══ -->
+  <div class="cnt-box" id="cnt-sec">
+    <div class="lbl" style="text-align:center;margin-bottom:.3rem">Cifras que no podemos ignorar</div>
+    <h2 class="ttl" style="text-align:center;margin-bottom:1.4rem">El burnout docente en números</h2>
+    <div class="cnt-grid">
+      <div class="ccard"><div class="cnum"><span class="cnt" data-t="7" data-s=" de 10">0</span></div><div class="cdesc">docentes reportan estrés crónico durante el año escolar</div><div class="csrc">OMS, 2022</div></div>
+      <div class="ccard"><div class="cnum"><span class="cnt" data-t="62" data-s="%">0</span></div><div class="cdesc">ha experimentado síntomas de agotamiento profesional</div><div class="csrc">Maslach et al., 2001</div></div>
+      <div class="ccard"><div class="cnum"><span class="cnt" data-t="3" data-s="x">0</span></div><div class="cdesc">más riesgo de burnout que otras profesiones de servicio</div><div class="csrc">Schaufeli & Enzmann, 1998</div></div>
+      <div class="ccard"><div class="cnum"><span class="cnt" data-t="40" data-s="%">0</span></div><div class="cdesc">considera abandonar la profesión por razones emocionales</div><div class="csrc">Investigaciones del proyecto</div></div>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="ft-logo">💗</div>
+    <div class="ft-title">Orientación Emocional Docente</div>
+    <div class="ft-sub">Docente · Bienestar · Conexión</div>
+    <p class="ft-p">Green School 2026 · Liceo Francés Jean Du Plessis</p>
+    <p class="ft-p">Gachancipá, Cundinamarca</p>
+    <p class="ft-names">
+      Brandon Castillo · Marshall Pérez · Joel Linares<br>
+      Nicolás Perilla · Daniela Cuestas · Camilo Pineda<br>
+      <span style="color:#3a4e70">Director: Dairo Ferney Gómez Cortés</span>
+    </p>
+  </footer>
+
+</div>
+
+<script>
+/* ── CURSOR ── */
+const cv=document.getElementById('cur'),cx=cv.getContext('2d');
+const CC=['#e8206a','#ff4d8d','#ff80b0','#4ecdc4','#f5c842','#9b59b6'];
+let pts=[];
+function rsz(){cv.width=innerWidth;cv.height=innerHeight}
+rsz();addEventListener('resize',rsz);
+addEventListener('mousemove',e=>{
+  for(let i=0;i<4;i++) pts.push({x:e.clientX+(Math.random()-.5)*12,y:e.clientY+(Math.random()-.5)*12,r:Math.random()*5+2,c:CC[Math.floor(Math.random()*CC.length)],vx:(Math.random()-.5)*1.8,vy:(Math.random()-.5)*1.8-.6,l:1});
+});
+(function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  for(let i=pts.length-1;i>=0;i--){
+    const p=pts[i];p.l-=.028;p.x+=p.vx;p.y+=p.vy;p.r*=.97;
+    if(p.l<=0||p.r<.3){pts.splice(i,1);continue}
+    cx.globalAlpha=p.l*.75;cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=p.c;cx.fill();
+  }
+  cx.globalAlpha=1;requestAnimationFrame(loop);
+})();
+
+/* ── BARS ── */
+new IntersectionObserver(e=>{
+  if(!e[0].isIntersecting)return;
+  document.querySelectorAll('.bfill').forEach(b=>b.style.width=b.dataset.w+'%');
+},{threshold:.3}).observe(document.getElementById('bars-sec'));
+
+/* ── COUNTERS ── */
+function animCnt(el){
+  const t=parseInt(el.dataset.t),s=el.dataset.s;let c=0;
+  const iv=setInterval(()=>{c++;el.textContent=c+s;if(c>=t)clearInterval(iv);},1800/t);
+}
+new IntersectionObserver(e=>{
+  if(!e[0].isIntersecting)return;
+  document.querySelectorAll('.cnt').forEach(animCnt);
+},{threshold:.4}).observe(document.getElementById('cnt-sec'));
+
+/* ── QUIZ ── */
+const Qs=[
+  {q:"Al terminar la jornada escolar, ¿cómo te sientes físicamente?",opts:["Con energía y satisfecho/a","Un poco cansado/a, pero bien","Muy agotado/a la mayoría de días","Exhausto/a y sin ganas de nada"],s:[0,1,2,3]},
+  {q:"¿Con qué frecuencia sientes que tienes demasiadas tareas y no alcanzas a cumplirlas?",opts:["Casi nunca","Algunas veces","Frecuentemente","Casi siempre"],s:[0,1,2,3]},
+  {q:"Cuando piensas en ir al colegio el lunes, ¿qué sientes?",opts:["Motivación y ganas","Neutralidad, es mi trabajo","Algo de pesadez o desmotivación","Ansiedad o indiferencia total"],s:[0,1,2,3]},
+  {q:"¿Cómo describes tu estado emocional frente a los estudiantes últimamente?",opts:["Paciente y empático/a","Estable aunque con momentos difíciles","Irritable con más frecuencia de lo normal","Distante o sin energía emocional"],s:[0,1,2,3]},
+  {q:"¿Tienes tiempo de descanso real fuera de las horas de trabajo escolar?",opts:["Sí, tengo buenos espacios de descanso","Algo de tiempo, pero pienso en el trabajo","Poco tiempo, sigo trabajando en casa","Casi no descanso, siempre estoy ocupado/a"],s:[0,1,2,3]},
+  {q:"En el último mes, ¿has sentido síntomas físicos como dolores de cabeza, insomnio o tensión?",opts:["No, me siento bien físicamente","Ocasionalmente, sin preocupación","Con cierta regularidad","Sí, con frecuencia y me preocupa"],s:[0,1,2,3]}
+];
+const Rs=[
+  {rng:[0,5],e:"🌟",lvl:"Serenidad sólida",d:"Tu nivel de estrés es bajo y tu equilibrio emocional está bien cuidado. Eres un ejemplo de bienestar docente. ¡Sigue así!",t:["Mantén tus rutinas de descanso y autocuidado","Comparte tu equilibrio con tu comunidad educativa","Explora técnicas de mindfulness para seguir creciendo"]},
+  {rng:[6,10],e:"🍊",lvl:"Alerta temprana",d:"Muestras señales leves de estrés aún manejables. Es el momento ideal para fortalecer tus estrategias antes de que escalen.",t:["Establece límites claros entre trabajo y vida personal","Practica respiración profunda o pausas activas","Comparte tus preocupaciones con colegas de confianza"]},
+  {rng:[11,15],e:"💜",lvl:"Estrés moderado",d:"Tu nivel de estrés es significativo y puede estar afectando tu desempeño. Es importante tomar acción ahora para prevenir el agotamiento.",t:["Habla con orientación o psicología de tu institución","Reorganiza prioridades y delega cuando sea posible","Dedica al menos 30 min diarios a una actividad placentera","Considera técnicas de gestión emocional"]},
+  {rng:[16,18],e:"🔥",lvl:"Riesgo de burnout",d:"Tus respuestas indican un nivel alto de agotamiento. El burnout es real y tiene consecuencias serias. Busca apoyo profesional.",t:["Busca apoyo psicológico profesional pronto","Habla con tus directivos sobre tu carga laboral","Prioriza el descanso como una necesidad, no un lujo","Recuerda: pedir ayuda es un acto de fortaleza"]}
+];
+let cur=0,tot=0;
+function initP(){
+  const el=document.getElementById('qprog');el.innerHTML='';
+  Qs.forEach((_,i)=>{const d=document.createElement('div');d.className='qdot'+(i===0?' active':'');d.id='qd'+i;el.appendChild(d);});
+}
+function renderQ(){
+  const q=Qs[cur];
+  document.getElementById('qctr').textContent='Pregunta '+(cur+1)+' de '+Qs.length;
+  document.getElementById('qq').textContent=q.q;
+  const o=document.getElementById('qopts');o.innerHTML='';
+  q.opts.forEach((op,i)=>{const b=document.createElement('button');b.className='qopt';b.textContent=op;b.onclick=()=>pick(i,q.s[i]);o.appendChild(b);});
+}
+function pick(idx,score){
+  document.querySelectorAll('.qopt').forEach(b=>b.classList.remove('sel'));
+  document.querySelectorAll('.qopt')[idx].classList.add('sel');
+  tot+=score;
+  document.getElementById('qd'+cur).className='qdot done';
+  setTimeout(()=>{cur++;if(cur<Qs.length){document.getElementById('qd'+cur).classList.add('active');renderQ();}else showR();},380);
+}
+function showR(){
+  document.getElementById('qbody').style.display='none';
+  const r=Rs.find(x=>tot>=x.rng[0]&&tot<=x.rng[1]);
+  document.getElementById('remoji').textContent=r.e;
+  document.getElementById('rlvl').textContent=r.lvl;
+  document.getElementById('rdesc').textContent=r.d;
+  const ul=document.getElementById('rtips');ul.innerHTML='';
+  r.t.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li);});
+  document.getElementById('qres').style.display='block';
+}
+function restart(){
+  cur=0;tot=0;
+  document.getElementById('qres').style.display='none';
+  document.getElementById('qbody').style.display='block';
+  initP();renderQ();
+}
+initP();renderQ();
+</script>
+</body>
+</html>
